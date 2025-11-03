@@ -1,0 +1,72 @@
+plugins {
+	id 'java'                                            // Plugin Java básico
+	id 'org.springframework.boot' version '3.5.7'        // Spring Boot com autoconfiguração
+	id 'io.spring.dependency-management' version '1.1.7' // Gerenciamento de versões automáticas
+}
+
+// ======================================
+// Informações do projeto
+// ======================================
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+// ======================================
+// Versão do Java
+// ======================================
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(24)
+	}
+}
+
+// ======================================
+// 🌐 Repositórios
+// ======================================
+repositories {
+	mavenCentral() // Repositório principal para baixar dependências
+}
+
+// ======================================
+// 📚 Dependências
+// ======================================
+dependencies {
+	// Dependências principais (Web + JPA + JdbcTemplate)
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// Testes básicos (JUnit 5, AssertJ, Mockito, etc.)
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	// Integração do Spring Boot com Testcontainers (@ServiceConnection)
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+
+	// Testcontainers (para testes com Oracle XE via Docker)
+	testImplementation platform('org.testcontainers:testcontainers-bom:2.0.1')
+	testImplementation 'org.testcontainers:junit-jupiter'
+	testImplementation 'org.testcontainers:oracle-xe' // Imagem Docker oficial do Oracle XE
+
+	// H2 em memória (usado no perfil padrão, ideal para testes rápidos)
+	runtimeOnly 'com.h2database:h2:2.4.240'
+
+	// 🔸 (Opcional) Driver JDBC Oracle real (caso use um Oracle externo fora do Docker)
+	// runtimeOnly 'com.oracle.database.jdbc:ojdbc17:23.6.0.24.10'
+
+	//SWAGGER OPEN API
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13")
+
+}
+
+// ======================================
+// 🧪 Configuração dos Testes
+// ======================================
+test {
+	useJUnitPlatform() // Usa JUnit 5 como engine de testes
+
+	testLogging {
+		events "FAILED", "STANDARD_ERROR"
+		exceptionFormat "FULL"
+		showCauses true
+		showExceptions true
+		showStackTraces true
+	}
+}
